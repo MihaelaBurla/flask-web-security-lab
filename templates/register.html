@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Înregistrare cont</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <main class="container py-3">
+        <div class="text-center mb-3">
+            <a href="{{ url_for('private_area') }}" class="btn btn-primary">
+                Autentificare cu Keycloak (OpenID Connect)
+            </a>
+        </div>
+        <div class="card register-card mb-4">
+            <div class="card-body">
+                <h2 class="h4 mb-3">Utilizatori înregistrați</h2>
+
+                <ul>
+                    {% for utilizator in utilizatori %}
+                        <li>{{ utilizator["username"] | safe }}</li>
+                    {% else %}
+                        <li>Nu există utilizatori înregistrați.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <button type="button" id="send-test-request">Trimite cerere de test</button>
+        <div class="card register-card mb-4">
+            <div class="card-body">
+                
+                <h2 class="h4 mb-3">Caută persoane</h2>
+
+                <form action="{{ url_for('cauta_utilizator') }}" method="GET">
+                    <div class="mb-3">
+                        <label for="nume-cautare" class="form-label">
+                            Numele persoanei
+                        </label>
+                        <input
+                            type="text"
+                            id="nume-cautare"
+                            name="nume"
+                            class="form-control"
+                            placeholder="Introdu numele..."
+                            required
+                        >
+                    </div>
+                    
+                    <button type="submit" class="btn btn-register">
+                        Caută
+                    </button>
+                </form>
+            </div>
+        </div>
+
+
+        <div class="card register-card">
+            <div class="card-header-custom text-center">
+                <h1 class="h2 fw-bold mb-2">Creează un cont</h1>
+                <p class="subtitle mb-0">Completează datele pentru înregistrare.</p>
+            </div>
+
+            <div class="card-body">
+                <form method="POST" action="/register" enctype="multipart/form-data">
+                    <p class="section-title mb-3">Date de autentificare</p>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="username" class="form-label">Nume utilizator</label>
+                            <input type="text" class="form-control" id="username" name="username"
+                                    placeholder="ex. mihaela_01" required maxlength="200">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email"
+                                   placeholder="nume@exemplu.ro" required minlength="5" maxlength="254">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="password" class="form-label">Parolă</label>
+                            <input type="password" class="form-control" id="password" name="password"
+                                   placeholder="Minimum 8 caractere" required minlength="8" maxlength="64">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="confirm_password" class="form-label">Confirmare parolă</label>
+                            <input type="password" class="form-control" id="confirm_password"
+                                   name="confirm_password" placeholder="Repetă parola"
+                                   required minlength="8" maxlength="64">
+
+                            <div id="password-error" class="invalid-feedback">
+                                Parolele nu coincid.
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+                    <p class="section-title mb-3">Date personale</p>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="nume" class="form-label">Nume</label>
+                            <input type="text" class="form-control" id="nume" name="nume"
+                                   placeholder="Numele tău" required minlength="2" maxlength="50"
+                                   pattern="[A-Za-zĂÂÎȘȚăâîșț ]+"
+                                   title="Numele trebuie să conțină doar litere și spații.">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="prenume" class="form-label">Prenume</label>
+                            <input type="text" class="form-control" id="prenume" name="prenume"
+                                   placeholder="Prenumele tău" required minlength="2" maxlength="50"
+                                   pattern="[A-Za-zĂÂÎȘȚăâîșț ]+"
+                                   title="Prenumele trebuie să conțină doar litere și spații.">
+                        </div>
+
+                        <div class="col-12">
+                            <label for="nume_afisat" class="form-label">Nume afișat</label>
+                            <input type="text" class="form-control" id="nume_afisat" name="nume_afisat"
+                                   placeholder="Cum te vor vedea ceilalți"
+                                   required minlength="2" maxlength="100">
+                        </div>
+
+                        <div class="col-12">
+                            <label for="site_url" class="form-label">Site personal</label>
+                            <input type="url" class="form-control" id="site_url" name="site_url"
+                                   placeholder="https://exemplu.ro"
+                                   required minlength="10" maxlength="2048">
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+                    <p class="section-title mb-3">Imagine de profil</p>
+
+                    <div class="mb-4">
+                        <label for="imagine" class="form-label">Alege o imagine (opțional)</label>
+                        <input type="file" class="form-control" id="imagine" name="imagine"
+                               accept=".jpg,.jpeg,.png">
+                        <div class="form-text">JPG sau PNG, maximum 2 MB.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-register w-100">Creează contul</button>
+                    <p class="text-center text-secondary small mt-3 mb-0">
+                        Formular demonstrativ pentru laboratorul de securitate web.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='register.js') }}"></script>
+</body>
+</html>

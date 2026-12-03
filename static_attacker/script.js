@@ -1,0 +1,1 @@
+alert("Stored XSS - script executat cu succes!");

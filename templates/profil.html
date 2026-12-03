@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Profilul meu</title>
+</head>
+<body>
+    <h2>Modifică profilul</h2>
+
+    <form action="{{ url_for('actualizare_profil') }}" method="POST">
+        <label for="nume_afisat">Nume afișat:</label>
+        <input
+            type="text"
+            id="nume_afisat"
+            name="nume_afisat"
+            value="{{ utilizator['nume_afisat'] }}"
+            required
+        >
+        <br><br>
+
+        <label for="email">Email:</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            value="{{ utilizator['email'] }}"
+            required
+        >
+        <br><br>
+
+        <label for="site_url">Site personal:</label>
+        <input
+            type="url"
+            id="site_url"
+            name="site_url"
+            value="{{ utilizator['site_url'] or '' }}"
+        >
+        <br><br>
+
+        <button type="submit">Salvează modificările</button>
+    </form>
+
+    <p><a href="{{ url_for('contulmeu') }}">Înapoi la contul meu</a></p>
+</body>
+</html>
